@@ -77,6 +77,13 @@
       .points, .metrics, .pair { grid-template-columns:1fr; }
       iframe { height:460px; }
     }
+
+    /* bilingual video switch */
+    .lang-switch { display:flex; gap:8px; margin:0 0 14px; }
+    .lang-btn { font:inherit; font-size:.86rem; font-weight:700; padding:7px 16px; border-radius:999px;
+                border:1px solid var(--border); background:#fdfdf9; color:var(--muted); cursor:pointer; }
+    .lang-btn:hover { border-color:var(--deep); color:var(--deep); }
+    .lang-btn.active { background:var(--deep); border-color:var(--deep); color:#fff; }
 </style>
 </head>
 <body>
@@ -103,15 +110,28 @@
 
 <main class="wrap">
   <section id="video">
-    <figure>
-      <div class="video-frame">
-        <video controls playsinline preload="none" poster="media/unibreak.webp" aria-label="UniBreak 中文讲解视频">
-          <source src="media/unibreak-4k.mp4" type="video/mp4">
-          你的浏览器不支持 video 标签，可以直接下载 <a href="media/unibreak-4k.mp4">MP4 文件</a>。
-        </video>
-      </div>
-      <figcaption>中文讲解（4K，3 分 09 秒）：从安全对齐的脆弱性讲到三个进化算子，以及白盒与黑盒两种评估条件。</figcaption>
-    </figure>
+  <div class="lang-switch" role="tablist" aria-label="视频语言 / video language">
+    <button type="button" class="lang-btn active" data-lang="zh" role="tab" aria-selected="true">中文</button>
+    <button type="button" class="lang-btn" data-lang="en" role="tab" aria-selected="false">English</button>
+  </div>
+  <figure class="video-block" data-lang="zh">
+    <div class="video-frame">
+      <video controls playsinline preload="none" poster="media/unibreak.webp" aria-label="中文讲解视频">
+        <source src="media/unibreak-zh.mp4" type="video/mp4">
+        你的浏览器不支持 video 标签，可以直接下载 <a href="media/unibreak-zh.mp4">MP4 文件</a>。
+      </video>
+    </div>
+    <figcaption>中文讲解（4K，3 分 12 秒）：从安全对齐的脆弱性讲到三个进化算子，以及白盒与黑盒两种评估条件。</figcaption>
+  </figure>
+  <figure class="video-block" data-lang="en" hidden>
+    <div class="video-frame">
+      <video controls playsinline preload="none" poster="media/unibreak.webp" aria-label="Video explainer in English">
+        <source src="media/unibreak-en.mp4" type="video/mp4">
+        你的浏览器不支持 video 标签，可以直接下载 <a href="media/unibreak-en.mp4">MP4 文件</a>。
+      </video>
+    </div>
+    <figcaption>English narration (4K, 3 min 12 s): why alignment is brittle, the three evolutionary operators, and the white-box / black-box evaluation settings.</figcaption>
+  </figure>
   </section>
 
   <section id="abstract">
