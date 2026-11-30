@@ -2,6 +2,8 @@
 
 # UniBreak
 
+**[English](README.md) · [中文](README.zh-CN.md)**
+
 **面向大语言模型的统一进化式 Token 级越狱框架**
 
 [![IEEE TEC](https://img.shields.io/badge/IEEE%20Trans.%20Evol.%20Comput.-2026-1f4e9c)](https://ieeexplore.ieee.org/document/11363592)

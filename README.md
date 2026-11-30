@@ -2,6 +2,8 @@
 
 # UniBreak
 
+**[English](README.md) · [中文](README.zh-CN.md)**
+
 **A Unified Evolutionary Token-Level Jailbreaking Framework for Large Language Models**
 
 [![IEEE TEC](https://img.shields.io/badge/IEEE%20Trans.%20Evol.%20Comput.-2026-1f4e9c)](https://ieeexplore.ieee.org/document/11363592)
