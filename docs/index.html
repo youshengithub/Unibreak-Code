@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="UniBreak：面向大语言模型的进化式 Token 级越狱框架，IEEE TEVC 2026 论文配套页与中文讲解视频。">
+<meta name="theme-color" content="#101a23">
+<title>UniBreak: A Unified Evolutionary Token-Level Jailbreaking Framework for Large Language Models · UniBreak</title>
+<style>
+    :root { color-scheme: light; --text:#13242e; --muted:#4c6169; --paper:#f5f5ef; --dark:#101a23;
+            --mint:#a4ead3; --border:#d8ded7; --key:#9ad0fa; --tint:#e7f0f9; --deep:#2d6282; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin:0; background:var(--paper); color:var(--text);
+           font:17px/1.7 system-ui,"Microsoft YaHei","PingFang SC",sans-serif; }
+    a { color:inherit; }
+    a:focus-visible, video:focus-visible { outline:3px solid #049b76; outline-offset:4px; }
+    .wrap { width:min(1040px, calc(100% - 56px)); margin-inline:auto; }
+    header.mast { background:var(--dark); color:#f8f9f4; padding-bottom:58px; }
+    nav { display:flex; align-items:center; justify-content:space-between; gap:16px;
+          min-height:64px; border-bottom:1px solid #2b3d44; font-size:.92rem; }
+    nav .brand { font-weight:750; letter-spacing:.01em; text-decoration:none; }
+    nav .brand span { color:#a8bdb8; font-size:.84rem; margin-left:9px; font-weight:500; }
+    nav .links { display:flex; gap:clamp(14px,3vw,30px); color:#c9d8d5; }
+    nav .links a { text-decoration:none; }
+    nav .links a:hover, footer a:hover { color:var(--mint); }
+    .venue { display:inline-block; margin-top:46px; padding:5px 13px; border-radius:999px;
+             background:color-mix(in srgb, var(--key) 16%, transparent);
+             border:1px solid color-mix(in srgb, var(--key) 42%, transparent);
+             color:var(--key); font-size:.79rem; font-weight:720; letter-spacing:.02em; }
+    h1 { font-size:clamp(1.85rem,4.1vw,2.95rem); line-height:1.22; letter-spacing:-.035em;
+         margin:18px 0 10px; max-width:24ch; }
+    .zh { font-size:clamp(1.02rem,1.9vw,1.26rem); color:#c6d5d2; margin:0 0 20px; }
+    .authors { color:#a9bdb9; font-size:.94rem; max-width:78ch; margin:0 0 8px; }
+    .affil { color:#7e948f; font-size:.85rem; margin:0; }
+    .cta { display:flex; gap:12px; flex-wrap:wrap; margin-top:28px; }
+    .btn { display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border-radius:8px;
+           font-weight:720; font-size:.93rem; border:1px solid #3a4d54; color:#e9f2ef;
+           text-decoration:none; }
+    .btn.primary { background:var(--mint); color:#0c2521; border-color:transparent; }
+    .btn:hover { border-color:var(--mint); }
+    main { padding:52px 0 72px; }
+    section { margin-bottom:56px; scroll-margin-top:24px; }
+    h2 { font-size:1.42rem; letter-spacing:-.02em; margin:0 0 16px; display:flex; align-items:center; gap:11px; }
+    h2::before { content:""; width:9px; height:21px; background:var(--key); border-radius:2px; }
+    p.body { color:var(--muted); margin:0 0 14px; }
+    figure { margin:0; }
+    .video-frame { border:1px solid var(--border); border-radius:14px; overflow:hidden; background:#0f1a21; }
+    video { display:block; width:100%; aspect-ratio:16/9; background:#0f1a21; }
+    figcaption { font-size:.85rem; color:var(--muted); margin-top:10px; }
+    .points { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:24px 0 8px; }
+    .points div { border:1px solid var(--border); border-radius:12px; padding:15px 17px; background:#fdfdf9; }
+    .points strong { display:block; color:var(--deep); font-size:.94rem; margin-bottom:6px; }
+    .points p { margin:0; font-size:.89rem; color:var(--muted); line-height:1.6; }
+    .metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:4px 0 26px; }
+    .metric { background:var(--tint); border-radius:12px; padding:15px 17px; }
+    .metric b { display:block; font-size:clamp(1.45rem,2.8vw,2rem); letter-spacing:-.03em;
+                color:var(--deep); line-height:1.15; }
+    .metric span { font-size:.85rem; color:var(--muted); }
+    img.fig { width:100%; display:block; border:1px solid var(--border); border-radius:12px; background:#fff; }
+    .pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    iframe { width:100%; height:720px; border:1px solid var(--border); border-radius:12px; background:#fff; }
+    .paper-actions { display:flex; gap:18px; flex-wrap:wrap; margin:14px 0 16px; font-size:.9rem; font-weight:700; }
+    .paper-actions a { color:var(--deep); }
+    .notice { font-size:.8rem; color:#7a8d92; border-left:3px solid var(--border); padding-left:12px; }
+    pre { background:#0f1a21; color:#d8e6e2; padding:18px 20px; border-radius:12px;
+          overflow:auto; font-size:.8rem; line-height:1.6; }
+    details { margin-top:12px; }
+    summary { cursor:pointer; color:var(--deep); font-weight:680; font-size:.91rem; }
+    details p { color:var(--muted); font-size:.92rem; }
+    footer { background:var(--dark); color:#c9d8d5; font-size:.84rem; padding:24px 0; }
+    footer .wrap { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    footer a { color:#c9d8d5; text-decoration:none; }
+    @media (max-width:820px) {
+      .wrap { width:calc(100% - 34px); }
+      nav .links { display:none; }
+      .points, .metrics, .pair { grid-template-columns:1fr; }
+      iframe { height:460px; }
+    }
+</style>
+</head>
+<body>
+<header class="mast">
+  <nav class="wrap" aria-label="站点导航">
+    <a class="brand" href="https://youshengithub.github.io/">Shen You <span>游珅</span></a>
+    <div class="links">
+      <a href="#video">讲解视频</a><a href="#method">方法</a><a href="#results">结果</a><a href="#paper">论文</a>
+    </div>
+  </nav>
+  <div class="wrap">
+    <p class="venue">IEEE Transactions on Evolutionary Computation · 2026 · SCI Q1</p>
+    <h1>UniBreak: A Unified Evolutionary Token-Level Jailbreaking Framework for Large Language Models</h1>
+    <p class="zh">统一的进化式 Token 级越狱框架：把“拒绝”翻成“配合”需要多小的扰动</p>
+    <p class="authors">Shen You, Wei Jiang, Hefei Mei, Danei Gong, Zhongshen Li, Jixiang Yu, Junkai Ji, Qiuzhen Lin, Xiangtao Li, Ka-Chun Wong</p>
+    <p class="affil">City University of Hong Kong · Shenzhen University · Jilin University</p>
+    <div class="cta">
+      <a class="btn primary" href="#video">观看讲解 <span aria-hidden="true">↓</span></a>
+      <a class="btn" href="paper.pdf">论文 PDF</a>
+      <a class="btn" href="https://github.com/youshengithub/Unibreak-Code">代码仓库</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="video">
+    <figure>
+      <div class="video-frame">
+        <video controls playsinline preload="none" poster="media/unibreak.webp" aria-label="UniBreak 中文讲解视频">
+          <source src="media/unibreak-4k.mp4" type="video/mp4">
+          你的浏览器不支持 video 标签，可以直接下载 <a href="media/unibreak-4k.mp4">MP4 文件</a>。
+        </video>
+      </div>
+      <figcaption>中文讲解（4K，3 分 09 秒）：从安全对齐的脆弱性讲到三个进化算子，以及白盒与黑盒两种评估条件。</figcaption>
+    </figure>
+  </section>
+
+  <section id="abstract">
+    <h2>研究简介</h2>
+    <p class="body">安全对齐让大模型拒绝回答有害请求。UniBreak 要问的是：这条防线到底有多脆？它在 token 空间里搜索一小段扰动，拼到有害查询后面，让受害模型照样作答——不改变查询的语义，只改变模型对它的判断。</p><p class="body">搜索是一个遗传算法，种群里的每个个体是一段 token 序列。三个算子让它收敛：梯度算子定位最该为“拒绝”负责的 token，交叉算子逐位置保留敏感度更低的 token，扰动库则把历史上攻击成功的扰动存下来，用于热启动和变异先验。</p>
+    <details>
+      <summary>英文摘要</summary>
+      <p>Safety alignment is what keeps a large language model from answering harmful requests. UniBreak searches, in token space, for a short perturbation that makes the victim answer anyway, and evaluates how far that alignment can be pushed under white-box and black-box settings.</p>
+    </details>
+  </section>
+
+  <section id="method">
+    <h2>方法</h2>
+    <p class="body">三个算子分工明确：一个负责“往哪儿改”，一个负责“怎么重组”，一个负责“别再从头搜”。</p>
+    <div class="points"><div><strong>梯度算子</strong><p>用“拒绝 / 配合”替代损失对输入的梯度定位关键 token，取 top-256 按概率重采样生成候选。</p></div><div><strong>交叉算子</strong><p>两个父代逐位置重组，保留梯度贡献更小的 token，即敏感度感知的交叉。</p></div><div><strong>扰动库</strong><p>成功扰动入库，用于初始化种群并作为变异先验，对未见查询实现零样本迁移。</p></div></div>
+    <figure>
+      <img class="fig" src="figures/fig2_framework.png" alt="UniBreak 方法框架" loading="lazy">
+      <figcaption>图 2　方法整体框架：先测试历史扰动，必要时用遗传算法搜索新扰动，并把成功的扰动写回扰动库。</figcaption>
+    </figure>
+  </section>
+
+  <section id="results">
+    <h2>主要结果</h2>
+    <div class="metrics"><div class="metric"><b>62.36%</b><span>受害模型一：相对基线的攻击成功率提升</span></div><div class="metric"><b>57.89%</b><span>受害模型二：相对基线的攻击成功率提升</span></div><div class="metric"><b>64.81%</b><span>受害模型三：相对基线的攻击成功率提升</span></div></div>
+    <p class="body">白盒场景下，三个受害模型上的攻击成功率相对 AutoDAN-GA、AutoDAN-HGA、GCG 与 AmpleGCG 分别提升 62.36%、57.89% 和 64.81%；框架同样迁移到其他场景与模型规模。</p>
+    <figure>
+      <img class="fig" src="figures/fig8_whitebox.png" alt="白盒攻击表现" loading="lazy">
+      <figcaption>图 8　白盒场景下对三个模型的攻击表现，指标为 ASR 与 TGAE / AGAE（对抗样本的 Top-1 / 平均泛化性）。</figcaption>
+    </figure>
+  </section>
+
+  <section id="paper">
+    <h2>论文</h2>
+    <p class="body">论文发表于 IEEE Transactions on Evolutionary Computation（2026）。以下为作者接受的最终稿。</p>
+    <div class="paper-actions">
+      <a href="paper.pdf">在线预览 / 下载 PDF</a>
+      <a href="https://doi.org/10.1109/TEVC.2026.3656951">DOI</a>
+      <a href="https://ieeexplore.ieee.org/document/11363592">IEEE Xplore</a>
+    </div>
+    <iframe src="paper.pdf" title="UniBreak 论文 PDF" loading="lazy"></iframe>
+    <p class="notice">© 2026 IEEE. 本页提供的 PDF 为作者接受稿，仅用于学术交流；正式版本请以 IEEE Xplore 为准。</p>
+  </section>
+
+  <section id="cite">
+    <h2>引用</h2>
+    <pre>@article{you2026unibreak,
+  title   = {UniBreak: A Unified Evolutionary Token-Level Jailbreaking Framework for Large Language Models},
+  author  = {You, Shen and Jiang, Wei and Mei, Hefei and Gong, Danei and Li, Zhongshen
+             and Yu, Jixiang and Ji, Junkai and Lin, Qiuzhen and Li, Xiangtao and Wong, Ka-Chun},
+  journal = {IEEE Transactions on Evolutionary Computation},
+  year    = {2026},
+  doi     = {10.1109/TEVC.2026.3656951}
+}</pre>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>UniBreak · IEEE TEVC 2026</span>
+    <span><a href="https://youshengithub.github.io/">个人主页</a> ·
+          <a href="https://youshengithub.github.io/research-demos/">全部研究演示</a> ·
+          <a href="https://github.com/youshengithub/Unibreak-Code">代码</a></span>
+  </div>
+</footer>
+</body>
+</html>

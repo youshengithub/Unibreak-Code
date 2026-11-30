@@ -10,6 +10,8 @@
 
 *发表于 IEEE Transactions on Evolutionary Computation 的论文官方实现。*
 
+**[项目主页](https://youshengithub.github.io/Unibreak-Code/) · [中文讲解视频](https://youshengithub.github.io/Unibreak-Code/#video) · [论文 PDF](https://youshengithub.github.io/Unibreak-Code/paper.pdf)**
+
 </div>
 
 ---

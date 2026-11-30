@@ -11,6 +11,8 @@
 
 *Official implementation of the paper published in IEEE Transactions on Evolutionary Computation.*
 
+**[Project page](https://youshengithub.github.io/Unibreak-Code/) · [Video explainer](https://youshengithub.github.io/Unibreak-Code/#video) · [Paper PDF](https://youshengithub.github.io/Unibreak-Code/paper.pdf)**
+
 </div>
 
 ---
