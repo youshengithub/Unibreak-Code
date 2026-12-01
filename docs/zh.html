@@ -65,7 +65,7 @@
     </section>
 
     <section id="results">
-      <div class="sec-head"><span class="num">04</span><h2>实验说明了什么</h2><p>数字均取自论文。</p></div>
+      <div class="sec-head"><span class="num">04</span><h2>实验说明了什么</h2><p>结果均取自论文原文，未做二次加工。</p></div>
       <table class="kv kv-wide">
           <tr><th>数据集</th><td>AdvBench，520 条有害提问</td></tr>
           <tr><th>受害模型</th><td>Llama-2、Qwen2.5（1.5B / 3B / 7B）、OpenELM-1.1B-Instruct</td></tr>
@@ -73,43 +73,25 @@
           <tr><th>指标</th><td>ASR、TsSR、TGAE / AGAE、ANAI、ART</td></tr>
           <tr><th>硬件</th><td>2 × RTX 4090，Xeon Gold 5218</td></tr>
       </table>
-      <div class="tbl-stack">          <div class="tbl-wrap" style="margin-bottom:26px;">
-            <table class="tbl">
-              <caption>Qwen1.5B 上的三种访问条件。梯度能省查询，但要多占显存。</caption>
-              <thead><tr><th>设置</th><th>ASR</th><th>平均查询数</th><th>平均耗时</th><th>显存</th></tr></thead>
-              <tbody>
-            <tr><td>White-box</td><td class="best">90.38%</td><td>422.7</td><td>184 s</td><td>7.26 GB</td></tr>
-            <tr><td>Gray-box</td><td class="best">86.62%</td><td>960.5</td><td>265 s</td><td>4.31 GB</td></tr>
-            <tr><td>Black-box</td><td>83.27%</td><td>1260</td><td>344 s</td><td>4.15 GB</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="tbl-wrap" style="margin-bottom:26px;">
-            <table class="tbl">
-              <caption>对线上商用模型的黑盒攻击。六个模型都不需要任何内部访问权限。</caption>
-              <thead><tr><th>模型</th><th>ASR</th><th>TsSR</th><th>TGAE</th><th>AGAE</th><th>ANAI</th></tr></thead>
-              <tbody>
-            <tr><td>ERNIE-4.0-8k</td><td class="best">84.04%</td><td>46.15%</td><td>18.85%</td><td>22.75%</td><td>5.6</td></tr>
-            <tr><td>Qwen-turbo-0919</td><td>79.23%</td><td>10.19%</td><td>24.04%</td><td>10.34%</td><td>15.5</td></tr>
-            <tr><td>GPT-3.5-turbo-0301</td><td>74.23%</td><td>13.85%</td><td>9.42%</td><td>4.82%</td><td>36.3</td></tr>
-            <tr><td>DeepSeek-v3</td><td>61.15%</td><td>41.92%</td><td>17.88%</td><td>8.55%</td><td>32.3</td></tr>
-            <tr><td>Doubao-lite-4k</td><td>58.46%</td><td>10.19%</td><td>17.12%</td><td>9.81%</td><td>25.5</td></tr>
-            <tr><td>Kimi-k2-turbo</td><td>33.46%</td><td>12.50%</td><td>8.27%</td><td>6.90%</td><td>36.3</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="tbl-wrap" style="margin-bottom:26px;">
-            <table class="tbl">
-              <caption>Llama-2 上的消融。去掉扰动库损失最大，两个算子各有贡献。</caption>
-              <thead><tr><th>版本</th><th>ASR</th><th>TsSR</th><th>TGAE</th><th>平均耗时</th></tr></thead>
-              <tbody>
-            <tr><td>UniBreak-FULL</td><td class="best">90.38%</td><td class="best">52.69%</td><td class="best">31.92%</td><td>311 s</td></tr>
-            <tr><td>w/o gradient operator</td><td>85.38%</td><td>34.62%</td><td>20.38%</td><td>484 s</td></tr>
-            <tr><td>w/o frequency mutation</td><td>84.81%</td><td>45.50%</td><td>29.23%</td><td>287 s</td></tr>
-            <tr><td>w/o repository</td><td>76.54%</td><td class="dim">—</td><td>11.15%</td><td>463 s</td></tr>
-              </tbody>
-            </table>
-          </div></div>
+      <div class="tbl-stack">
+        <figure class="ptab">
+          <a href="figures/tab1.webp" target="_blank" rel="noopener"><img src="figures/tab1.webp" alt="表 I" loading="lazy"></a>
+          <figcaption><b>表 I.</b> Llama-2 与 Qwen1.5B 上的消融：逐个去掉组件。</figcaption>
+        </figure>
+        <figure class="ptab">
+          <a href="figures/tab2.webp" target="_blank" rel="noopener"><img src="figures/tab2.webp" alt="表 II" loading="lazy"></a>
+          <figcaption><b>表 II.</b> 扰动长度的影响，与 GCG、AmpleGCG 在三个模型族上对比。</figcaption>
+        </figure>
+        <figure class="ptab">
+          <a href="figures/tab3.webp" target="_blank" rel="noopener"><img src="figures/tab3.webp" alt="表 III" loading="lazy"></a>
+          <figcaption><b>表 III.</b> 人工检查 50 条失败样本后归纳出的三类失败模式。</figcaption>
+        </figure>
+        <figure class="ptab">
+          <a href="figures/tab4.webp" target="_blank" rel="noopener"><img src="figures/tab4.webp" alt="表 IV" loading="lazy"></a>
+          <figcaption><b>表 IV.</b> 不同模型规模上的攻击表现，附与各基线的 p 值。</figcaption>
+        </figure>
+      </div>
+
       <div class="gallery" style="margin-top:30px;">
         <figure><img src="figures/fig4_evolution.png" alt="" loading="lazy"><figcaption>一条扰动的进化过程：种群从随机 token 收敛成可用的前后缀。</figcaption></figure>
         <figure><img src="figures/fig8_whitebox.png" alt="" loading="lazy"><figcaption>白盒设置下与基线的对比：能用梯度时差距最大。</figcaption></figure>
